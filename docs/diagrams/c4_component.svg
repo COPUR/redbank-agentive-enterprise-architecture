@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 650" width="100%" height="100%" style="background-color: #FAFAFA; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#546E7A"/>
+    </marker>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="1" dy="3" stdDeviation="3" flood-opacity="0.1"/>
+    </filter>
+  </defs>
+
+  <!-- Title -->
+  <text x="30" y="35" font-size="20" font-weight="bold" fill="#0A192F">C4 Level 3: Component Diagram</text>
+  <text x="30" y="55" font-size="13" fill="#546E7A">Agent 3: Compliance Scoper Gate Service Components</text>
+
+  <!-- Boundary -->
+  <rect x="20" y="70" width="960" height="560" rx="8" fill="none" stroke="#00796B" stroke-width="2" stroke-dasharray="6,4"/>
+  <text x="35" y="92" font-size="11" font-weight="bold" fill="#004D40">AGENT 3 (COMPLIANCE SCOPER GATE) COMPONENT BOUNDARY</text>
+
+  <!-- Components -->
+  <g filter="url(#shadow)">
+    <!-- Kafka Consumer Component -->
+    <rect x="60" y="130" width="220" height="80" rx="6" fill="#26A69A"/>
+    <text x="170" y="155" fill="#FFFFFF" font-size="12" font-weight="bold" text-anchor="middle">Kafka Consumer</text>
+    <text x="170" y="173" fill="#E0F2F1" font-size="9" text-anchor="middle">Consumes incoming LLD schemas</text>
+    <text x="170" y="188" fill="#A7FFEB" font-size="8" font-weight="bold" text-anchor="middle">Spring Kafka Listener</text>
+
+    <!-- Vector Rule Scanner -->
+    <rect x="60" y="290" width="220" height="80" rx="6" fill="#26A69A"/>
+    <text x="170" y="315" fill="#FFFFFF" font-size="12" font-weight="bold" text-anchor="middle">Vector Rule Scanner</text>
+    <text x="170" y="333" fill="#E0F2F1" font-size="9" text-anchor="middle">Queries semantic matching metrics</text>
+    <text x="170" y="348" fill="#A7FFEB" font-size="8" font-weight="bold" text-anchor="middle">Spring AI / cosine-similarity</text>
+
+    <!-- Regulatory Validator Core -->
+    <rect x="380" y="210" width="240" height="130" rx="8" fill="#004D40"/>
+    <text x="500" y="250" fill="#FFFFFF" font-size="14" font-weight="bold" text-anchor="middle">Regulatory Validator Core</text>
+    <text x="500" y="275" fill="#E0F2F1" font-size="10" text-anchor="middle">Coordinates rules verification,</text>
+    <text x="500" y="295" fill="#E0F2F1" font-size="10" text-anchor="middle">remediation triggers, &amp; hard-stops</text>
+    <text x="500" y="315" fill="#A7FFEB" font-size="9" font-weight="bold" text-anchor="middle">Spring Boot Service Core</text>
+
+    <!-- Log Sanitizer Remediator -->
+    <rect x="710" y="110" width="230" height="75" rx="6" fill="#26A69A"/>
+    <text x="825" y="135" fill="#FFFFFF" font-size="12" font-weight="bold" text-anchor="middle">Log Sanitizer Remediator</text>
+    <text x="825" y="153" fill="#E0F2F1" font-size="9" text-anchor="middle">Programmatically injects masking filters</text>
+    <text x="825" y="166" fill="#A7FFEB" font-size="8" font-weight="bold" text-anchor="middle">Spring Common Library</text>
+
+    <!-- Compliance Hard-stop Manager -->
+    <rect x="710" y="200" width="230" height="75" rx="6" fill="#26A69A"/>
+    <text x="825" y="225" fill="#FFFFFF" font-size="12" font-weight="bold" text-anchor="middle">Compliance Hard-Stop Mgr</text>
+    <text x="825" y="243" fill="#E0F2F1" font-size="9" text-anchor="middle">Fails CI/CD build pipelines &amp; locks branches</text>
+    <text x="825" y="256" fill="#A7FFEB" font-size="8" font-weight="bold" text-anchor="middle">ArgoCD Hook Trigger</text>
+
+    <!-- TRA Report Generator -->
+    <rect x="710" y="290" width="230" height="75" rx="6" fill="#26A69A"/>
+    <text x="825" y="315" fill="#FFFFFF" font-size="12" font-weight="bold" text-anchor="middle">TRA Report Generator</text>
+    <text x="825" y="333" fill="#E0F2F1" font-size="9" text-anchor="middle">Generates structured PDF TRA logs</text>
+    <text x="825" y="346" fill="#A7FFEB" font-size="8" font-weight="bold" text-anchor="middle">fpdf2 / ReportLab Generator</text>
+
+    <!-- Kafka Publisher Component -->
+    <rect x="380" y="470" width="240" height="80" rx="6" fill="#26A69A"/>
+    <text x="500" y="495" fill="#FFFFFF" font-size="12" font-weight="bold" text-anchor="middle">Kafka Publisher</text>
+    <text x="500" y="513" fill="#E0F2F1" font-size="9" text-anchor="middle">Emits compliance decisions to bus</text>
+    <text x="500" y="528" fill="#A7FFEB" font-size="8" font-weight="bold" text-anchor="middle">Spring Kafka Template</text>
+  </g>
+
+  <!-- External Infrastructure Links (Left Column Outside) -->
+  <!-- Kafka MSK (Top Left) -->
+  <rect x="30" y="10" width="140" height="30" rx="3" fill="#37474F" stroke="#B0BEC5"/>
+  <text x="100" y="28" fill="#FFFFFF" font-size="9" text-anchor="middle">AWS MSK Event Bus</text>
+
+  <!-- Local LLM (Top Right) -->
+  <rect x="430" y="10" width="140" height="30" rx="3" fill="#E65100" stroke="#FFE0B2"/>
+  <text x="500" y="28" fill="#FFFFFF" font-size="9" text-anchor="middle">vLLM LLaMA Compute</text>
+
+  <!-- pgvector DB (Bottom Left) -->
+  <rect x="100" y="575" width="140" height="30" rx="3" fill="#455A64" stroke="#CFD8DC"/>
+  <text x="170" y="593" fill="#FFFFFF" font-size="9" text-anchor="middle">PostgreSQL pgvector DB</text>
+
+  <!-- Connections -->
+  <g stroke="#546E7A" stroke-width="1.2" fill="none">
+    <path d="M 100 42 Q 100 80 100 122" marker-end="url(#arrow)"/>
+    <path d="M 280 170 L 372 250" marker-end="url(#arrow)"/>
+    <path d="M 170 378 L 170 567" marker-end="url(#arrow)"/>
+    <path d="M 380 275 L 290 310" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+    <path d="M 500 203 L 500 50" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+    
+    <!-- Validators to Remediators -->
+    <path d="M 620 230 L 702 160" marker-end="url(#arrow)"/>
+    <path d="M 620 250 L 702 230" marker-end="url(#arrow)"/>
+    <path d="M 710 240 L 630 265" marker-start="url(#arrow)"/>
+    <path d="M 620 270 L 702 310" marker-end="url(#arrow)"/>
+
+    <!-- Publisher Links -->
+    <path d="M 500 348 L 500 462" marker-end="url(#arrow)"/>
+    <path d="M 372 510 Q 100 510 100 50" marker-end="url(#arrow)"/>
+  </g>
+
+  <!-- Labels -->
+  <g font-size="8" fill="#37474F" text-anchor="middle">
+    <text x="65" y="85">Consumes LLD</text>
+    <text x="325" y="200">Routes LLD specs</text>
+    <text x="315" y="285">Rules scan requests</text>
+    <text x="120" y="555">Cosine searches</text>
+    <text x="450" y="130">Localized reasoning query</text>
+    <text x="660" y="185">Triggers log sanitization</text>
+    <text x="660" y="235">Halts GitOps pipeline</text>
+    <text x="660" y="285">Generates risk TRA</text>
+    <text x="470" y="405">Passes final decisions</text>
+    <text x="210" y="535">Publishes alerts</text>
+  </g>
+</svg>

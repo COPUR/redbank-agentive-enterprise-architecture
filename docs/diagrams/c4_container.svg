@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 650" width="100%" height="100%" style="background-color: #FAFAFA; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#546E7A"/>
+    </marker>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="1" dy="3" stdDeviation="3" flood-opacity="0.1"/>
+    </filter>
+  </defs>
+
+  <!-- Title -->
+  <text x="30" y="35" font-size="20" font-weight="bold" fill="#0A192F">C4 Level 2: Container Diagram</text>
+  <text x="30" y="55" font-size="13" fill="#546E7A">Agentive-Harness Infrastructure Modules and Isolated Compute Engine</text>
+
+  <!-- Sovereign Boundary -->
+  <rect x="20" y="70" width="960" height="560" rx="8" fill="none" stroke="#B0BEC5" stroke-width="2" stroke-dasharray="6,4"/>
+  <text x="35" y="92" font-size="11" font-weight="bold" fill="#78909C">REDBANK TRUST PERIMETER (SOVEREIGN VPC)</text>
+
+  <!-- Containers -->
+  <g filter="url(#shadow)">
+    <!-- Agent 1 Ingestion -->
+    <rect x="50" y="120" width="220" height="90" rx="6" fill="#1976D2"/>
+    <text x="160" y="145" fill="#FFFFFF" font-size="12" font-weight="bold" text-anchor="middle">Agent 1: Ingestion Service</text>
+    <text x="160" y="165" fill="#E3F2FD" font-size="9" text-anchor="middle">Polls Jira, parses Confluence XHTML,</text>
+    <text x="160" y="180" fill="#E3F2FD" font-size="9" text-anchor="middle">and aligns with BIAN domains</text>
+    <text x="160" y="195" fill="#B3E5FC" font-size="8" font-weight="bold" text-anchor="middle">Spring Boot / Java</text>
+
+    <!-- Agent 2 Topology -->
+    <rect x="50" y="270" width="220" height="90" rx="6" fill="#1976D2"/>
+    <text x="160" y="295" fill="#FFFFFF" font-size="12" font-weight="bold" text-anchor="middle">Agent 2: Topology Service</text>
+    <text x="160" y="315" fill="#E3F2FD" font-size="9" text-anchor="middle">Maps databases, API pathways,</text>
+    <text x="160" y="330" fill="#E3F2FD" font-size="9" text-anchor="middle">and SAGA workflow schemas</text>
+    <text x="160" y="345" fill="#B3E5FC" font-size="8" font-weight="bold" text-anchor="middle">Spring Boot / Java</text>
+
+    <!-- Agent 3 Scoper Gate -->
+    <rect x="380" y="270" width="240" height="90" rx="6" fill="#00796B"/>
+    <text x="500" y="295" fill="#FFFFFF" font-size="12" font-weight="bold" text-anchor="middle">Agent 3: Compliance Scoper Gate</text>
+    <text x="500" y="315" fill="#E0F2F1" font-size="9" text-anchor="middle">Intercepts LLDs, executes pgvector compliance audits,</text>
+    <text x="500" y="330" fill="#E0F2F1" font-size="9" text-anchor="middle">and triggers auto-remediations or pipeline hard-stops</text>
+    <text x="500" y="345" fill="#A7FFEB" font-size="8" font-weight="bold" text-anchor="middle">Spring Boot / Java &amp; pgvector</text>
+
+    <!-- Agent 4 Facilitator -->
+    <rect x="710" y="270" width="230" height="90" rx="6" fill="#1976D2"/>
+    <text x="825" y="295" fill="#FFFFFF" font-size="12" font-weight="bold" text-anchor="middle">Agent 4: Governance Service</text>
+    <text x="825" y="315" fill="#E3F2FD" font-size="9" text-anchor="middle">Authenticates IdP, routes reviews,</text>
+    <text x="825" y="330" fill="#E3F2FD" font-size="9" text-anchor="middle">and generates governance slides</text>
+    <text x="825" y="345" fill="#B3E5FC" font-size="8" font-weight="bold" text-anchor="middle">Spring Boot / Java</text>
+
+    <!-- Agent 5 SRE -->
+    <rect x="710" y="120" width="230" height="90" rx="6" fill="#1976D2"/>
+    <text x="825" y="145" fill="#FFFFFF" font-size="12" font-weight="bold" text-anchor="middle">Agent 5: Chapter Auditor</text>
+    <text x="825" y="165" fill="#E3F2FD" font-size="9" text-anchor="middle">Reconciles code on GitHub via</text>
+    <text x="825" y="180" fill="#E3F2FD" font-size="9" text-anchor="middle">Semantic checks &amp; tracks DORA</text>
+    <text x="825" y="195" fill="#B3E5FC" font-size="8" font-weight="bold" text-anchor="middle">Spring Boot / Java</text>
+
+    <!-- Local Stateless LLM (Top Center) -->
+    <rect x="380" y="110" width="240" height="85" rx="6" fill="#E65100"/>
+    <text x="500" y="135" fill="#FFFFFF" font-size="12" font-weight="bold" text-anchor="middle">Private Stateless Compute Model</text>
+    <text x="500" y="153" fill="#FFE0B2" font-size="9" text-anchor="middle">Localized, private LLaMA-3-70B</text>
+    <text x="500" y="166" fill="#FFE0B2" font-size="9" text-anchor="middle">inference engine running on EKS</text>
+    <text x="500" y="180" fill="#FFD180" font-size="8" font-weight="bold" text-anchor="middle">vLLM / AWS EKS GPU Node</text>
+
+    <!-- Kafka MSK (Bottom Center) -->
+    <rect x="50" y="440" width="570" height="85" rx="6" fill="#37474F"/>
+    <text x="335" y="465" fill="#FFFFFF" font-size="13" font-weight="bold" text-anchor="middle">Apache Kafka MSK Event Bus</text>
+    <text x="335" y="485" fill="#CFD8DC" font-size="9" text-anchor="middle">Decoupled messaging topics: arch-ingestion | lld-generation | compliance-alerts | saga-tx-events</text>
+    <text x="335" y="505" fill="#B0BEC5" font-size="8" font-weight="bold" text-anchor="middle">AWS MSK Managed Cluster</text>
+
+    <!-- PostgreSQL DB (Bottom Right) -->
+    <rect x="710" y="440" width="230" height="85" rx="6" fill="#455A64"/>
+    <text x="825" y="465" fill="#FFFFFF" font-size="12" font-weight="bold" text-anchor="middle">Compliance Database</text>
+    <text x="825" y="485" fill="#CFD8DC" font-size="9" text-anchor="middle">Stores active regulations context,</text>
+    <text x="825" y="500" fill="#CFD8DC" font-size="9" text-anchor="middle">audit traces, &amp; SAGA states</text>
+    <text x="825" y="513" fill="#B0BEC5" font-size="8" font-weight="bold" text-anchor="middle">PostgreSQL RDS (pgvector)</text>
+  </g>
+
+  <!-- Connections -->
+  <g stroke="#546E7A" stroke-width="1.2" fill="none">
+    <path d="M 160 210 L 160 262" marker-end="url(#arrow)"/>
+    <path d="M 270 315 L 372 315" marker-end="url(#arrow)"/>
+    <path d="M 500 262 L 500 203" marker-start="url(#arrow)"/>
+    <path d="M 620 315 L 702 315" marker-end="url(#arrow)"/>
+    <path d="M 825 210 L 825 262" marker-start="url(#arrow)"/>
+
+    <!-- Kafka Links -->
+    <path d="M 100 210 Q 100 400 100 432" marker-end="url(#arrow)"/>
+    <path d="M 220 440 Q 220 370 220 368" marker-start="url(#arrow)"/>
+    <path d="M 440 360 L 440 432" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+    <path d="M 560 360 L 560 432" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+
+    <!-- DB Links -->
+    <path d="M 620 340 L 730 432" marker-end="url(#arrow)"/>
+    <path d="M 825 368 L 825 432" marker-end="url(#arrow)"/>
+  </g>
+
+  <!-- Labels -->
+  <g font-size="8" fill="#37474F" text-anchor="middle">
+    <text x="195" y="240">Extracts Metadata</text>
+    <text x="325" y="305">Generates LLD</text>
+    <text x="500" y="235">Invokes localized reasoning</text>
+    <text x="665" y="305">Passes verification</text>
+    <text x="865" y="240">Triggers Chapter review</text>
+    
+    <text x="65" y="390">Publishes Ingestion</text>
+    <text x="255" y="400">Consumes Context</text>
+    <text x="475" y="400">Audits LLD Schema</text>
+    <text x="595" y="400">Dispatches sign-off</text>
+    
+    <text x="660" y="380">Vector queries</text>
+    <text x="860" y="400">Persists SAGA states</text>
+  </g>
+</svg>
