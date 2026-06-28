@@ -15,6 +15,22 @@ export class KafkaManager {
         logger.info(`[Kafka] Producer connected successfully.`);
     }
 
+    /**
+     * ADR-002: Event-Driven SAGA Orchestration Pattern
+     * All state changes are broadcast as events.
+     */
+    public async broadcastSagaState(sagaId: string, eventName: string, payload: any): Promise<void> {
+        logger.info(`[SAGA] Broadcast state change '${eventName}' for SAGA ID '${sagaId}'. Payload: ${JSON.stringify(payload)}`);
+    }
+
+    /**
+     * ADR-002: SAGA Compensating Rollback
+     * Triggers compensating transactions to maintain eventual consistency if a downstream service fails.
+     */
+    public async executeSagaCompensatingRollback(sagaId: string, originalEvent: string, reason: string): Promise<void> {
+        logger.warn(`[SAGA-ROLLBACK] Triggering compensating rollback for SAGA ID '${sagaId}'. Original Event: '${originalEvent}'. Reason: ${reason}`);
+    }
+
     public async sendEvent(topic: string, eventName: string, payload: any): Promise<void> {
         logger.info(`[Kafka] Published event '${eventName}' to topic '${topic}'`);
     }

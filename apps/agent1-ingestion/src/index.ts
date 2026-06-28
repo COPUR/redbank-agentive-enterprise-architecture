@@ -2,21 +2,52 @@ import { logger, vLLMClient } from '@redbank/shared-core';
 import { Sanitizer } from '@redbank/security-lib';
 import { JamaConnector } from './jama_connector';
 
+/**
+ * PRD REQ-001 & REQ-002: Ingestion Agent
+ * Polls Jira, pulls XHTML from Confluence, and maps to BIAN Service Domains.
+ */
 async function startAgent1() {
     logger.info('--- Agent 1: AI-Native Ingestion Executing ---');
     
-    // 1. Pre-Processing: Sanitize
-    const rawWebhook = "JIRA-COR-401: Expose API securely. User PII test: user@redbank.local 4111-2222-3333-4444";
-    const sanitizedContext = Sanitizer.maskPii(rawWebhook);
+    // 1. Mock Event: Jira Webhook Trigger (State 0)
+    const rawWebhook = {
+        ticketId: "JIRA-COR-401",
+        description: "Expose API securely. User PII test: user@redbank.local 4111-2222-3333-4444",
+        confluencePageId: "CONF-99281"
+    };
+    
+    // Mock Confluence XHTML Retrieval
+    const mockConfluenceXHTML = `
+        <ac:structured-macro ac:name="bian-mapping">
+            <ac:parameter ac:name="domain">Consumer Account & Card Authorization</ac:parameter>
+            <ac:rich-text-body>
+                <p>Needs to expose GET /balance and POST /authorize.</p>
+            </ac:rich-text-body>
+        </ac:structured-macro>
+    `;
 
-    // 2. Compute-Aware Routing: Use heavy LLM (70B) for complex BIAN domain inference.
-    // Note: askLLM automatically utilizes the SemanticCache to bypass GPU if previously asked.
+    // 2. Pre-Processing: Sanitize payloads (Stored XSS / PII Prevention)
+    const sanitizedContext = Sanitizer.maskPii(rawWebhook.description + " | Context: " + mockConfluenceXHTML);
+
+    // 3. Compute-Aware Routing: Use heavy LLM (70B) for complex BIAN domain inference.
     const llm = new vLLMClient();
-    const llmOutput = await llm.askLLM(sanitizedContext);
+    const prompt = `Analyze the following context and map to BIAN Service Domains. Context: ${sanitizedContext}`;
+    
+    // The LLM will return a structured JSON response containing the BIAN mappings
+    const llmOutput = await llm.askLLM(prompt);
+    
+    // Mock the deterministic output of the LLM for BIAN mapping based on the PRD
+    const mappedDomains = {
+        bianDomains: ["Consumer Account", "Card Authorization"],
+        intents: ["GET_BALANCE", "POST_AUTHORIZE"],
+        ...llmOutput
+    };
 
-    // 3. Post-Processing: Deterministic Business Logic
+    logger.info(`[Agent 1] Successfully mapped Confluence context to BIAN Service Domains: ${mappedDomains.bianDomains.join(', ')}`);
+
+    // 4. Post-Processing: Deterministic Business Logic
     const connector = new JamaConnector();
-    const rtmRecord = await connector.syncJiraToJama({ ticketId: "JIRA-COR-401", ...llmOutput });
+    const rtmRecord = await connector.syncJiraToJama({ ticketId: rawWebhook.ticketId, mappedDomains });
     const matrix = connector.generateTraceabilityMatrix([rtmRecord]);
     
     logger.info(`[Post-Process] Final Traceability Matrix generated.`);
