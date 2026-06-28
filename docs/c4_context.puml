@@ -1,23 +1,27 @@
 @startuml c4_context
 !include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
 
-title System Context Diagram: RedBank AI-Native Framework
+title System Context Diagram: RedBank Agentive EA
 
-Person(architect, "Lead Architect", "Interacts via GitOps and Slack approvals")
+Person(architect, "Lead Enterprise Architect", "Interacts via GitOps and Slack approvals")
 Person(engineer, "Software Engineer", "Submits LLDs and JIRA PRDs")
+Person(ciso, "CISO / Compliance Officer", "Reviews TRA Reports & Enforces Boundary Limits")
 
-System_Boundary(redbank_aws, "RedBank AWS VPC") {
-    System(agent_fleet, "AI-Native Framework", "Multi-Agent System executing semantic workflows")
+System_Boundary(redbank_aws, "RedBank Agentive EA Environment") {
+    System(agent_fleet, "AI-Native EA Agent Fleet", "Multi-Agent System executing BIAN mappings, SAGA orchestration, and Zero-Trust validation")
 }
 
 System_Ext(jira, "Atlassian Jira", "PRDs & Bug Tickets")
 System_Ext(jama, "Jama Software", "Compliance RTMs")
-System_Ext(cbuae, "CBUAE Mandates", "Regulatory Framework (PDF/Vectors)")
+System_Ext(cbuae, "CBUAE Mandates", "Regulatory Framework (pgvector)")
+System_Ext(idp, "Enterprise IdP", "OIDC / OAuth 2.1 & DPoP Identity Provider")
 
 Rel(engineer, agent_fleet, "Triggers Webhooks via commits")
 Rel(agent_fleet, jama, "Syncs RTMs bi-directionally")
 Rel(agent_fleet, jira, "Auto-creates Tech Debt Epics")
-Rel(agent_fleet, cbuae, "Embeds rules into Semantic Cache")
+Rel(agent_fleet, cbuae, "Validates against PCI-DSS/CBUAE in Semantic Cache")
+Rel(agent_fleet, idp, "Verifies RBAC and requests Auth tokens")
 Rel(architect, agent_fleet, "Provides HITL Sign-offs via Slack")
+Rel(ciso, agent_fleet, "Monitors Targeted Risk Analysis (TRA)")
 
 @enduml

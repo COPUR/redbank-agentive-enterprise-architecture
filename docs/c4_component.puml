@@ -1,15 +1,17 @@
 @startuml c4_component
 !include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
 
-title Component Diagram: Agent Internal Execution
+title Component Diagram: RedBank Agentive EA (Internal Execution & Kill Switch)
 
 Container_Boundary(agent, "Agent Node.js Pod") {
     Component(harness_pre, "Deterministic Pre-Processor", "TypeScript", "Gathers context.")
-    Component(sanitizer, "Sanitizer", "Security Lib", "Masks PII/PANs via Regex.")
+    Component(sanitizer, "Sanitizer & Log Filter", "Security Lib", "Masks PII/PANs via Regex. Injects Zero-Trust Logging.")
     Component(semantic_cache, "Semantic Cache", "Shared Core", "Checks pgvector for exact semantic intent match.")
     Component(llm_client, "vLLM Client", "Shared Core", "Routes to askSLM or askLLM. Tracks FinOps Costs.")
     Component(zod, "Zod Validator", "Shared Core", "Validates JSON. Triggers Self-Healing Loop on fail.")
-    Component(harness_post, "Deterministic Post-Processor", "TypeScript", "Executes strict business logic (e.g., Schema Gen).")
+    Component(harness_post, "Deterministic Post-Processor", "TypeScript", "Executes strict business logic (e.g., Schema Gen, TRA Gen).")
+    Component(kill_switch, "Deterministic Kill Switch", "Security Lib", "Revokes Istio SPIFFE ID and freezes memory on CDE bypass.")
+    Component(saga_client, "SAGA Kafka Client", "Shared Core", "Executes event broadcasts and compensating rollbacks.")
 }
 
 Rel(harness_pre, sanitizer, "Passes raw text")
@@ -18,5 +20,7 @@ Rel(semantic_cache, llm_client, "Cache Miss (Wake GPU)")
 Rel(llm_client, zod, "Returns JSON")
 Rel(zod, harness_post, "Returns validated object")
 Rel(zod, llm_client, "Throws SyntaxError (Recovery Loop)")
+Rel(harness_post, kill_switch, "Triggers on Compliance Failure")
+Rel(harness_post, saga_client, "Broadcasts State Changes")
 
 @enduml
